@@ -5,51 +5,221 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Year of Us 💜</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Parisienne&display=swap');
 
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#f2eadd;color:#51405a;
+ margin:0;
+ background:#f2eadd;
+ color:#51405a;
  font-family:'Cormorant Garamond',serif;
 }
-.hero{text-align:center;padding:65px 20px 35px;
- background:radial-gradient(ellipse at top,#eadbea,transparent 70%)}
-.flower{font-size:35px;color:#80638b}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:#927a91}
-h1{font-family:'Playfair Display',serif;font-size:clamp(42px,9vw,68px);font-weight:500;margin:15px 0}
-.subtitle{font-size:22px;font-style:italic;color:#806b80}
-.intro{max-width:460px;margin:25px auto;font-size:19px;line-height:1.6}
-.section{max-width:900px;margin:auto;padding:35px 20px 70px;text-align:center}
-.section h2{font-family:'Playfair Display',serif;font-weight:500;font-size:32px}
-.section-note{font-size:18px;font-style:italic;color:#806b80;margin-bottom:30px}
-.envelopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+
+.hero{
+ text-align:center;
+ padding:65px 20px 40px;
+ background:radial-gradient(ellipse at top,#eadbea,transparent 70%);
+}
+
+.flower{font-size:36px;color:#80638b}
+
+.eyebrow{
+ letter-spacing:4px;
+ text-transform:uppercase;
+ font-size:12px;
+ color:#927a91;
+}
+
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(42px,9vw,68px);
+ font-weight:500;
+ margin:15px 0;
+ color:#57415f;
+}
+
+.subtitle{
+ font-size:22px;
+ font-style:italic;
+ color:#806b80;
+}
+
+.intro{
+ max-width:460px;
+ margin:25px auto;
+ font-size:19px;
+ line-height:1.7;
+}
+
+.section{
+ max-width:900px;
+ margin:auto;
+ padding:35px 20px 70px;
+ text-align:center;
+}
+
+.section h2{
+ font-family:'Playfair Display',serif;
+ font-weight:500;
+ font-size:32px;
+}
+
+.section-note{
+ font-size:18px;
+ font-style:italic;
+ color:#806b80;
+ margin-bottom:35px;
+}
+
+.envelopes{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:22px;
+}
+
 .envelope{
- background:#faf5eb;border:1px solid #d9c8d7;padding:23px 10px;
- border-radius:4px;min-height:145px;cursor:pointer;
- box-shadow:0 5px 14px #8b71821a;transition:.2s;
+ position:relative;
+ background:#e8d9e7;
+ border:1px solid #c8b2ca;
+ border-radius:5px;
+ padding:28px 10px 22px;
+ min-height:155px;
+ cursor:pointer;
+ box-shadow:0 7px 15px #8b718225;
+ transition:transform .35s,box-shadow .35s;
+ overflow:hidden;
 }
-.envelope:active{transform:scale(.96)}
-.envelope .symbol{font-size:30px}
-.envelope h3{font-family:'Playfair Display',serif;font-weight:500;font-size:20px;margin:9px 0 5px}
-.envelope p{font-size:15px;color:#99859a;margin:0}
-.locked{opacity:.55;cursor:not-allowed}
+
+.envelope:active{
+ transform:scale(.95);
+}
+
+.envelope:hover{
+ transform:translateY(-5px);
+ box-shadow:0 12px 20px #8b718240;
+}
+
+.envelope:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ right:0;
+ margin:auto;
+ width:0;
+ height:0;
+ border-left:75px solid transparent;
+ border-right:75px solid transparent;
+ border-top:48px solid #d6c1d8;
+}
+
+.seal{
+ position:relative;
+ z-index:1;
+ width:36px;
+ height:36px;
+ border-radius:50%;
+ background:#8b668e;
+ color:#fff3f0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:10px auto 12px;
+ font-size:19px;
+ box-shadow:0 2px 5px #604a6860;
+}
+
+.envelope h3{
+ font-family:'Playfair Display',serif;
+ font-size:19px;
+ font-weight:500;
+ margin:7px 0;
+ color:#604a68;
+}
+
+.envelope p{
+ font-size:15px;
+ color:#806b80;
+ margin:0;
+}
+
+.locked{
+ opacity:.55;
+ cursor:not-allowed;
+ filter:grayscale(.3);
+}
+
 .modal{
- display:none;position:fixed;inset:0;background:#241b2dcc;
- align-items:center;justify-content:center;padding:18px;z-index:5;
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#241b2ddd;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ z-index:5;
 }
+
 .paper{
- background:#faf5eb;width:100%;max-width:500px;max-height:85vh;
- overflow:auto;padding:35px 25px;border:1px solid #d9c8d7;
- box-shadow:0 15px 45px #0004;text-align:center;
+ background:#faf5eb;
+ width:100%;
+ max-width:500px;
+ max-height:85vh;
+ overflow:auto;
+ padding:35px 25px;
+ border:1px solid #d9c8d7;
+ box-shadow:0 15px 45px #0005;
+ text-align:center;
+ animation:openLetter .55s ease;
 }
-.paper h2{font-family:'Playfair Display',serif;font-weight:500;color:#654c6e}
-.paper p{font-size:20px;line-height:1.65}
-.close{border:1px solid #927a91;background:transparent;padding:9px 22px;
- color:#654c6e;font:inherit;font-size:17px;cursor:pointer}
-.footer{text-align:center;padding:25px;font-style:italic;font-size:18px;color:#806b80}
+
+@keyframes openLetter{
+ from{opacity:0;transform:translateY(25px) scale(.92)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.paper h2{
+ font-family:'Playfair Display',serif;
+ font-weight:500;
+ color:#654c6e;
+ font-size:28px;
+}
+
+.paper p{
+ font-size:20px;
+ line-height:1.7;
+ white-space:pre-line;
+}
+
+.paper .sign{
+ font-family:'Parisienne',cursive;
+ font-size:29px;
+ color:#80638b;
+}
+
+.close{
+ border:1px solid #927a91;
+ background:transparent;
+ padding:9px 22px;
+ color:#654c6e;
+ font-family:inherit;
+ font-size:17px;
+ cursor:pointer;
+}
+
+.footer{
+ text-align:center;
+ padding:25px;
+ font-style:italic;
+ font-size:18px;
+ color:#806b80;
+}
 </style>
 </head>
+
 <body>
 
 <header class="hero">
@@ -69,7 +239,9 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(42px,9vw,68px);font-weig
 <main class="section">
  <div class="eyebrow">A year, written for you</div>
  <h2>Your little collection</h2>
- <p class="section-note">One envelope at a time. Every month, a new little surprise.</p>
+ <p class="section-note">
+ One envelope at a time. Every month, a new little surprise.
+ </p>
  <div class="envelopes" id="envelopes"></div>
 </main>
 
@@ -79,38 +251,45 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(42px,9vw,68px);font-weig
   <div class="eyebrow" id="month"></div>
   <h2 id="letterTitle"></h2>
   <p id="letterText"></p>
+  <div class="sign">Yours, always. ♡</div>
+  <br>
   <button class="close" onclick="closeLetter()">Close letter ♡</button>
  </div>
 </div>
 
-<footer class="footer">Somewhere between all these months, there is us. ♡</footer>
+<footer class="footer">
+ Somewhere between all these months, there is us. ♡
+</footer>
 
 <script>
-const letters = [
- ["January","The Plot Twist","Somewhere along the way, you became a beautiful part of my story. I still find it lovely how unexpectedly some people arrive and make everything feel different. This is only the beginning of our year, my Mellow. ♡"],
- ["February","The Things You Don't Notice","There are little things about you that stay with me. The way you smile, the way you look at me, and all those tiny details you may never realise I notice. Sometimes, it's the smallest things that make someone unforgettable. ♡"],
- ["March","Meet Me in Florence","If I could borrow a day from the world, I'd spend it walking through Florence with you. No plans, no hurry, just discovering little streets, sharing stories and making ordinary moments ours. Until then, I'll keep imagining it. ♡"],
- ["April","The Boy You Once Were","I wish I could meet the little boy you once were, hear his stories and tell him that someone, somewhere, would one day be so glad he existed. I hope life has been gentle with him. ♡"],
- ["May","The Karnan Chapter","Karnan has always held a special place in my heart. There's something about his story that makes me pause. And knowing that this name belongs to you in another way makes this chapter feel even more special. ♡"],
- ["June","Ten Things I Want to Know","There are still so many things I want to know about you. Your childhood memories, your favourite ordinary day, the dreams you rarely say aloud, and the little things that make you feel at home. I want to keep discovering you. ♡"],
- ["July","Our Unwritten Playlist","I know your playlist, but I wonder which songs hold memories you have never told me about. One day, I want to listen beside you and learn the stories behind every melody. ♡"],
- ["August","The Violet Letter","You gave me violets. Maybe you didn't know how much those flowers meant to me. They were already my favourite, and somehow you made them even more special. Every violet will remind me of that little moment. ♡"],
- ["September","The Day the World Got You","September is here, and there's a particular day in this month that makes it special for me. September 24. Your day. I hope this year brings you closer to your dreams, gives you peace, courage and countless reasons to smile. Happy birthday in advance, my Mellow. ♡"],
- ["October","My Birthday, My Promise","October 1 is my day, but there's a promise I want to carry beyond my birthday. I promised you that I would be with you, and I meant it with all the sincerity in my heart. I want to keep choosing us, through every season. ♡"],
- ["November","Before Everything Changed","November carries the memory of when we started talking. We didn't know what those conversations would become. We were simply two people getting to know each other, unaware of how much those little conversations would come to mean. ♡"],
- ["December","The Day Everything Changed","December 1. The day something changed between us. Somewhere in those conversations, we realised this was it. I don't know how to explain the feeling perfectly, but I know how grateful I am that our paths crossed. Here's to us, my Mellow. ♡"]
+const letters=[
+["January","The Plot Twist","Somewhere along the way, you became a beautiful part of my story. I still find it lovely how unexpectedly some people arrive and make everything feel different. This is only the beginning of our year, my Mellow. ♡"],
+["February","The Things You Don't Notice","There are little things about you that stay with me. The way you smile, the way you look at me, and all those tiny details you may never realise I notice. Sometimes, it's the smallest things that make someone unforgettable. ♡"],
+["March","Meet Me in Florence","If I could borrow a day from the world, I'd spend it walking through Florence with you. No plans, no hurry, just discovering little streets, sharing stories and making ordinary moments ours. Until then, I'll keep imagining it. ♡"],
+["April","The Boy You Once Were","I wish I could meet the little boy you once were, hear his stories and tell him that someone, somewhere, would one day be so glad he existed. I hope life has been gentle with him. ♡"],
+["May","The Karnan Chapter","Karnan has always held a special place in my heart. There's something about his story that makes me pause. And knowing that this name belongs to you in another way makes this chapter feel even more special. ♡"],
+["June","Ten Things I Want to Know","There are still so many things I want to know about you. Your childhood memories, your favourite ordinary day, the dreams you rarely say aloud, and the little things that make you feel at home. I want to keep discovering you. ♡"],
+["July","Our Unwritten Playlist","I know your playlist, but I wonder which songs hold memories you have never told me about. One day, I want to listen beside you and learn the stories behind every melody. ♡"],
+["August","The Violet Letter","You gave me violets. Maybe you didn't know how much those flowers meant to me. They were already my favourite, and somehow you made them even more special. Every violet will remind me of that little moment. ♡"],
+["September","The Day the World Got You","September is here, and there's a particular day in this month that makes it special for me. September 24. Your day. I hope this year brings you closer to your dreams, gives you peace, courage and countless reasons to smile. Happy birthday in advance, my Mellow. ♡"],
+["October","My Birthday, My Promise","October 1 is my day, but there's a promise I want to carry beyond my birthday. I promised you that I would be with you, and I meant it with all the sincerity in my heart. I want to keep choosing us, through every season. ♡"],
+["November","Before Everything Changed","November carries the memory of when we started talking. We didn't know what those conversations would become. We were simply two people getting to know each other, unaware of how much those little conversations would come to mean. ♡"],
+["December","The Day Everything Changed","December 1. The day something changed between us. Somewhere in those conversations, we realised this was it. I don't know how to explain the feeling perfectly, but I know how grateful I am that our paths crossed. Here's to us, my Mellow. ♡"]
 ];
 
-const currentMonth = new Date().getMonth();
-const grid = document.getElementById("envelopes");
+const currentMonth=new Date().getMonth();
+const grid=document.getElementById("envelopes");
 
 letters.forEach((letter,index)=>{
  const card=document.createElement("div");
- card.className="envelope"+(index>currentMonth?" locked":"");
- card.innerHTML=`<div class="symbol">${index>currentMonth?"🔒":"✉"}</div>
- <h3>${letter[0]}</h3><p>${letter[1]}</p>`;
+ const locked=index>currentMonth;
+ card.className="envelope"+(locked?" locked":"");
+ card.innerHTML=`
+ <div class="seal">${locked?"✧":"♥"}</div>
+ <h3>${letter[0]}</h3>
+ <p>${locked?"Sealed for now":letter[1]}</p>`;
  card.addEventListener("click",()=>{
-  if(index>currentMonth)return;
+  if(locked)return;
   document.getElementById("month").textContent=letter[0];
   document.getElementById("letterTitle").textContent=letter[1];
   document.getElementById("letterText").textContent=letter[2];
@@ -122,9 +301,11 @@ letters.forEach((letter,index)=>{
 function closeLetter(){
  document.getElementById("modal").style.display="none";
 }
+
 document.getElementById("modal").addEventListener("click",e=>{
  if(e.target.id==="modal")closeLetter();
 });
 </script>
+
 </body>
 </html>
