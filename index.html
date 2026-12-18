@@ -306,6 +306,79 @@ document.getElementById("modal").addEventListener("click",e=>{
  if(e.target.id==="modal")closeLetter();
 });
 </script>
+<section class="letters-section">
+  <h2>A Year of Us</h2>
+  <p>12 little letters for my Mellow</p>
 
+  <div class="envelopes">
+    <div class="envelope">January</div>
+    <div class="envelope">February</div>
+    <div class="envelope">March</div>
+    <div class="envelope">April</div>
+    <div class="envelope">May</div>
+    <div class="envelope">June</div>
+    <div class="envelope">July</div>
+    <div class="envelope">August</div>
+    <div class="envelope">September</div>
+    <div class="envelope">October</div>
+    <div class="envelope">November</div>
+    <div class="envelope">December</div>
+  </div>
+ <style>
+.letters-section {
+  background: #f5eee7;
+  padding: 45px 18px;
+  text-align: center;
+  color: #51405e;
+  font-family: Georgia, serif;
+}
+
+.letters-section h2 {
+  font-size: 30px;
+  font-weight: normal;
+  margin-bottom: 8px;
+}
+
+.letters-section p {
+  font-style: italic;
+  margin-bottom: 30px;
+  color: #806b89;
+}
+
+.envelopes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.envelope {
+  background: linear-gradient(145deg, #d9c5df, #b69ac5);
+  color: #fffaf5;
+  padding: 35px 8px;
+  border: 1px solid #a78bb6;
+  border-radius: 5px;
+  box-shadow: 0 5px 12px #8c789333;
+  font-size: 16px;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.envelope::after {
+  content: "✦";
+  display: block;
+  margin-top: 12px;
+  color: #f8e8c9;
+  font-size: 19px;
+}
+
+@media (max-width: 360px) {
+  .envelopes {
+    grid-template-columns: 1fr;
+  }
+}
+ </style>
+</section>
 </body>
 </html>
