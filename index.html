@@ -9,229 +9,278 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Parisienne&display=swap');
 
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f2eadd;
+  color:#51405a;
+  font-family:'Cormorant Garamond',serif;
 }
 
-body {
-  margin: 0;
-  background: #f2eadd;
-  color: #51405a;
-  font-family: 'Cormorant Garamond', serif;
+.hero{
+  text-align:center;
+  padding:65px 20px 40px;
+  background:radial-gradient(ellipse at top,#eadbea,transparent 70%);
 }
 
-.hero {
-  text-align: center;
-  padding: 65px 20px 40px;
-  background: radial-gradient(ellipse at top, #eadbea, transparent 70%);
+.flower{
+  font-size:34px;
+  color:#80638b;
 }
 
-.flower {
-  font-size: 36px;
-  color: #80638b;
+.eyebrow{
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:12px;
+  color:#927a91;
 }
 
-.eyebrow {
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-size: 12px;
-  color: #927a91;
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,9vw,68px);
+  font-weight:500;
+  margin:15px 0;
+  color:#57415f;
 }
 
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(42px, 9vw, 68px);
-  font-weight: 500;
-  margin: 15px 0;
-  color: #57415f;
+.subtitle{
+  font-size:22px;
+  font-style:italic;
+  color:#806b80;
 }
 
-.subtitle {
-  font-size: 22px;
-  font-style: italic;
-  color: #806b80;
+.intro{
+  max-width:460px;
+  margin:25px auto;
+  font-size:19px;
+  line-height:1.7;
 }
 
-.intro {
-  max-width: 460px;
-  margin: 25px auto;
-  font-size: 19px;
-  line-height: 1.7;
+.section{
+  max-width:900px;
+  margin:auto;
+  padding:35px 20px 70px;
+  text-align:center;
 }
 
-.section {
-  max-width: 900px;
-  margin: auto;
-  padding: 35px 20px 70px;
-  text-align: center;
+.section h2{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:32px;
 }
 
-.section h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  font-size: 32px;
+.section-note{
+  font-size:18px;
+  font-style:italic;
+  color:#806b80;
+  margin-bottom:35px;
 }
 
-.section-note {
-  font-size: 18px;
-  font-style: italic;
-  color: #806b80;
-  margin-bottom: 35px;
+.envelopes{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
 }
 
-.envelopes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 22px;
+.envelope{
+  position:relative;
+  background:linear-gradient(145deg,#f8eff5,#e8d9e7);
+  border:1px solid #cdb9ce;
+  border-radius:4px;
+  padding:27px 12px;
+  min-height:145px;
+  cursor:pointer;
+  box-shadow:0 6px 15px #8b718225;
+  transition:transform .3s,box-shadow .3s;
+  overflow:hidden;
 }
 
-.envelope {
-  position: relative;
-  background: #e8d9e7;
-  border: 1px solid #c8b2ca;
-  border-radius: 5px;
-  padding: 28px 10px 22px;
-  min-height: 155px;
-  cursor: pointer;
-  box-shadow: 0 7px 15px #8b718225;
-  transition: transform .35s, box-shadow .35s;
-  overflow: hidden;
+.envelope:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:9px;
+  background:#b79abb;
+  opacity:.55;
 }
 
-.envelope:active {
-  transform: scale(.95);
+.envelope:after{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:0;
+  height:0;
+  border-left:28px solid transparent;
+  border-bottom:28px solid #d8c4d9;
 }
 
-.envelope:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 20px #8b718240;
+.envelope:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 22px #8b718240;
 }
 
-.envelope:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  margin: auto;
-  width: 0;
-  height: 0;
-  border-left: 75px solid transparent;
-  border-right: 75px solid transparent;
-  border-top: 48px solid #d6c1d8;
+.envelope:active{
+  transform:scale(.97);
 }
 
-.seal {
-  position: relative;
-  z-index: 1;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #8b668e;
-  color: #fff3f0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 10px auto 12px;
-  font-size: 19px;
-  box-shadow: 0 2px 5px #604a6860;
+.month-number{
+  font-size:13px;
+  letter-spacing:3px;
+  color:#987c9c;
 }
 
-.envelope h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 19px;
-  font-weight: 500;
-  margin: 7px 0;
-  color: #604a68;
+.envelope h3{
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-weight:500;
+  margin:12px 0 6px;
+  color:#604a68;
 }
 
-.envelope p {
-  font-size: 15px;
-  color: #806b80;
-  margin: 0;
+.envelope p{
+  font-size:15px;
+  color:#806b80;
+  margin:0;
 }
 
-.locked {
-  opacity: .55;
-  cursor: not-allowed;
-  filter: grayscale(.3);
+.open-hint{
+  display:block;
+  margin-top:13px;
+  font-size:13px;
+  color:#a083a0;
+  font-style:italic;
 }
 
-.locked:hover {
-  transform: none;
+/* Letter opening experience */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(35,25,42,.83);
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:10;
+  perspective:1200px;
 }
 
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #241b2ddd;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  z-index: 5;
+.modal.show{
+  display:flex;
 }
 
-.paper {
-  background: #faf5eb;
-  width: 100%;
-  max-width: 500px;
-  max-height: 85vh;
-  overflow: auto;
-  padding: 35px 25px;
-  border: 1px solid #d9c8d7;
-  box-shadow: 0 15px 45px #0005;
-  text-align: center;
-  animation: openLetter .55s ease;
+.paper{
+  background:
+    linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),
+    #faf5eb;
+  width:100%;
+  max-width:520px;
+  max-height:88vh;
+  overflow-y:auto;
+  padding:35px 25px;
+  border:1px solid #ddcdbd;
+  box-shadow:0 20px 60px #0005;
+  position:relative;
+  transform-origin:top center;
+  opacity:0;
 }
 
-@keyframes openLetter {
-  from {
-    opacity: 0;
-    transform: translateY(25px) scale(.92);
+.modal.show .paper{
+  animation:unfold .9s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes unfold{
+  0%{
+    opacity:0;
+    transform:rotateX(-65deg) translateY(-35px) scale(.9);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  55%{
+    opacity:1;
+    transform:rotateX(8deg) translateY(5px) scale(1.01);
+  }
+  100%{
+    opacity:1;
+    transform:rotateX(0deg) translateY(0) scale(1);
   }
 }
 
-.paper h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  color: #654c6e;
-  font-size: 28px;
+.paper:before{
+  content:"";
+  position:absolute;
+  top:12px;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  border:1px solid #e7d8c8;
+  pointer-events:none;
 }
 
-.paper p {
-  font-size: 20px;
-  line-height: 1.7;
-  white-space: pre-line;
-  text-align: left;
+.paper-content{
+  position:relative;
+  z-index:1;
 }
 
-.paper .sign {
-  font-family: 'Parisienne', cursive;
-  font-size: 29px;
-  color: #80638b;
+.paper h2{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  color:#654c6e;
+  font-size:28px;
+  margin:12px 0 25px;
 }
 
-.close {
-  border: 1px solid #927a91;
-  background: transparent;
-  padding: 9px 22px;
-  color: #654c6e;
-  font-family: inherit;
-  font-size: 17px;
-  cursor: pointer;
+.paper p{
+  font-size:19px;
+  line-height:1.75;
+  white-space:pre-line;
+  text-align:left;
+  color:#554b50;
 }
 
-.footer {
-  text-align: center;
-  padding: 25px;
-  font-style: italic;
-  font-size: 18px;
-  color: #806b80;
+.paper .sign{
+  font-family:'Parisienne',cursive;
+  font-size:30px;
+  color:#80638b;
+  margin-top:25px;
+}
+
+.close{
+  border:1px solid #927a91;
+  background:transparent;
+  padding:9px 24px;
+  color:#654c6e;
+  font-family:inherit;
+  font-size:17px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+.close:hover{
+  background:#eadbea;
+}
+
+.footer{
+  text-align:center;
+  padding:25px 15px 40px;
+  font-style:italic;
+  font-size:18px;
+  color:#806b80;
+}
+
+@media(min-width:600px){
+  .envelopes{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:22px;
+  }
+  .paper{padding:45px 40px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .modal.show .paper{animation:none;opacity:1}
+  .envelope{transition:none}
 }
 </style>
 </head>
@@ -251,114 +300,410 @@ h1 {
     and a thousand little feelings.
   </p>
 
-  <div class="subtitle">With love, always. ♡</div>
+  <div class="subtitle">With love, always.</div>
 </header>
 
 <main class="section">
   <div class="eyebrow">A year, written for you</div>
   <h2>Your little collection</h2>
   <p class="section-note">
-    One envelope at a time. Every month, a new little surprise.
+    Twelve letters, waiting to be opened.
   </p>
   <div class="envelopes" id="envelopes"></div>
 </main>
 
 <div class="modal" id="modal">
   <div class="paper">
-    <div class="flower">✿</div>
-    <div class="eyebrow" id="month"></div>
-    <h2 id="letterTitle"></h2>
-    <p id="letterText"></p>
-    <div class="sign">Yours, always. ♡</div>
-    <br>
-    <button class="close" onclick="closeLetter()">Close letter ♡</button>
+    <div class="paper-content">
+      <div class="flower">✿</div>
+      <div class="eyebrow" id="month"></div>
+      <h2 id="letterTitle"></h2>
+      <p id="letterText"></p>
+      <div class="sign">Yours, always.</div>
+      <button class="close" onclick="closeLetter()">Close letter</button>
+    </div>
   </div>
 </div>
 
 <footer class="footer">
-  Somewhere between all these months, there is us. ♡
+  Somewhere between all these months, there is us.
 </footer>
 
 <script>
 const letters = [
-  ["January", "The Plot Twist", "Your January letter will appear here."],
-  ["February", "The Things You Don't Notice", "Your February letter will appear here."],
-  ["March", "Meet Me in Florence", "Your March letter will appear here."],
-  ["April", "The Boy You Once Were", "Your April letter will appear here."],
-  ["May", "The Karnan Chapter", "Your May letter will appear here."],
-  ["June", "A Little Song for You", "Your June letter will appear here."],
-  ["July", "Our Little Playlist", "Your July letter will appear here."],
-  ["August", "The Mellow Quiz", "Your August letter will appear here."],
-  ["September", "The World Got You", "Your September letter will appear here."],
-  ["October", "A Promise", "Your October letter will appear here."],
-  ["November", "The Violet Flowers", "Your November letter will appear here."],
-  ["December", "The Month That Made All the Difference", "Your December letter will appear here."]
+
+{
+month:"January",
+title:"The Beginning I Didn't Expect",
+text:`My Mellow,
+
+If someone had told me that a person I was about to meet would eventually become someone I'd want to write twelve letters to, I probably wouldn't have believed them.
+
+When I first met you, I didn't have any extraordinary expectations. I just remember how effortlessly the conversations happened. There was no awkwardness, no need to think twice before saying something, and no pressure to be anything other than myself. Somehow, being around you felt easy. I became comfortable with you before I even realised it.
+
+I didn't know then that something so ordinary could turn into something so special.
+
+And then came that day.
+
+I think you know exactly which day I'm talking about. The one with a little letter from me, and a gesture from you that I don't think I'll ever forget.
+
+I had put my feelings into words and handed them to you, perhaps not knowing what to expect in return. And then you kissed my forehead, right at my seemantharekha.
+
+I don't know if you realised what that little moment meant to me. But somewhere between that letter and that kiss, my heart began imagining a little more than it had before.
+
+For a fleeting moment, it felt as though you were making me yours. Not that I knew what the future held, or what we would eventually become. But I remember wishing, quietly, that this wouldn't be where our story ended.
+
+That there would be another day, another conversation, another reason to see you. That we wouldn't have to return to being two people who had simply crossed paths.
+
+Perhaps that's how some beginnings happen. Not with certainty, not with grand promises, but with little moments that stay with you long after the day is over.
+
+And if I had to go back to that beginning, knowing everything I know now, I think I'd still want to experience it all over again.
+
+Because that was the beginning of something I never knew I was waiting for.
+
+And I'm so glad it was you.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"February",
+title:"The Little Things I Adore",
+text:`My Mellow,
+
+I wonder if you know how many little things about you I have quietly fallen in love with.
+
+It's funny how some things don't need a reason. I love your smile, your hair, your fingers… and probably a hundred other little things I haven't even told you about. I don't know exactly when I started noticing them, or why they make me smile. I just know that they do.
+
+But beyond all those little things, there is something about the way I feel with you that I find even more precious.
+
+With you, I can talk about almost anything. I don't have to arrange my thoughts into perfect sentences or wonder whether I should keep certain things to myself. I can tell you the silly things, the serious things, the things that make no sense, and even the things I struggle to explain.
+
+I don't feel the need to filter myself around you. I don't have to be afraid of being misunderstood or judged. There is a certain comfort in knowing that I can simply be myself and still feel understood.
+
+You have somehow become a place in my life. Not a place on a map, but a feeling. A little corner where my thoughts can rest, where I can be completely myself, and where I don't have to pretend to be okay all the time.
+
+Maybe that's what makes you feel like home to me.
+
+And if you ever wonder what I love about you, the answer isn't just your smile, your hair, or those fingers of yours. It's also the person I get to be when I'm with you.
+
+You make ordinary little things feel special, Mellow. And I hope you never underestimate how much those little things mean to me.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"March",
+title:"Meet Me in Florence",
+text:`My Mellow,
+
+Sometimes I imagine what it would be like to spend an ordinary day with you in Florence.
+
+Not a perfectly planned day, not a tourist's itinerary, and definitely not a day where we have to rush from one place to another. Just you and me, with nowhere particularly important to be.
+
+I imagine walking beside you through those little streets, discovering places I've only seen through pictures, and occasionally stopping just because something catches our attention. Maybe we'd get lost somewhere, disagree about which way to go, or spend far too much time deciding where to eat. Honestly, I wouldn't mind any of it, as long as I got to experience it with you.
+
+I'd love to see the city through your eyes. The places you walk past every day, the little corners you probably don't even notice anymore, your favourite spots, and all the ordinary things that make up your life there.
+
+I think I'd want to hold your hand while we walk, steal a few glances at you when you're not looking, and find excuses to take pictures of you. I'd want to hear you talk about everything and nothing, laugh at your silly jokes, and simply enjoy having you close enough that I don't have to miss you.
+
+And perhaps, somewhere along that day, I'd look at you and realise that the place I had imagined visiting for so long had become special for an entirely different reason.
+
+Because Florence would be beautiful, of course. But having you there would make it mine in a way no photograph ever could.
+
+I don't know when that day will happen. I don't know which street we'll walk through first or where we'll end up having our coffee. But I do know that someday, I want to replace all these little imagined moments with real ones.
+
+Until then, save me a little corner of your Florence.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"April",
+title:"A Letter to the Boy You Once Were",
+text:`My Mellow,
+
+I wish I could meet the little boy you once were.
+
+I wonder what he was like. What made him laugh until his stomach hurt, what he was afraid of, what he dreamt of becoming, and what little things made his world feel complete.
+
+I wonder if he knew that one day he would grow into someone who would mean so much to another person, someone whose smile would become familiar to her, whose little habits she would notice, and whose presence would slowly feel like home.
+
+I wish I could sit beside that little boy for a while and tell him that he doesn't have to have everything figured out. That growing up will bring beautiful things, difficult days, unexpected turns, and people he never imagined meeting.
+
+I'd tell him to be gentle with himself. To keep the parts of him that make him laugh, dream, wonder, and feel deeply. And I'd tell him that even the ordinary little things about him would someday be loved more than he could imagine.
+
+I may not have known you through all those years, Mellow. I wasn't there for every birthday, every difficult day, every little victory, or every version of you that came before me.
+
+But I wish I could have known them.
+
+And since I cannot go back and meet the boy you once were, I hope I get the privilege of knowing more of the man you've become.
+
+I hope you always find reasons to be proud of him.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"May",
+title:"The Name That Already Meant Something",
+text:`My Mellow,
+
+You know, one of the first things I noticed about you in Arike was your name.
+
+Karnan.
+
+It was a name I hadn't come across in years, and suddenly, there it was again, in a completely unexpected little corner of my life.
+
+Karnan has always been one of my favourite characters from the Mahabharata. There has always been something about him that made me admire his story beyond words. His generosity, his loyalty, his courage, and the many contradictions that made him such a fascinating character.
+
+I have always felt that Karnan's story deserved to be looked at beyond the battles he fought and the choices he made. There was a man behind the warrior, with his own struggles, emotions, and longing to belong.
+
+And then there was Vrishali. Karnan and Vrishali — I have always found something tender in the thought of someone loving Karnan beyond everything the world saw in him. Simply loving him for being him.
+
+Perhaps that's why I could never casually use that name between us. It has always carried a special place in my heart, a little reverence that I didn't want to turn into just another nickname.
+
+Funny how a name that already meant something to me appeared again when I least expected it.
+
+I don't know if you ever realised how much I liked seeing that name there. But now, whenever I think of Karnan, I have another little memory attached to it — the moment I first noticed your name.
+
+Some coincidences are lovely that way, aren't they?
+
+With love,
+Your Padma.`
+},
+
+{
+month:"June",
+title:"A Little Song for You",
+text:`Some feelings are difficult to put into words. And sometimes, a song says everything I would struggle to explain.
+
+I heard these lines and thought of us. So, this month, instead of writing you another letter, I'm leaving you with a song.
+
+Maybe someday, we'll listen to it together. Until then, this one's for you, my Mellow.
+
+നിന്നുള്ളിലെ മോഹം സ്വന്തമാക്കി ഞാനും
+എൻ നെഞ്ചിലെ ദാഹം നിന്റേതാക്കി നീയും
+പൂഞ്ചങ്ങലക്കുള്ളിൽ രണ്ടു മൗനങ്ങളെ പോൽ
+നീർത്താമരത്താളിൽ പനിനീർത്തുള്ളികളായ്
+ഒരു ഗ്രീഷ്‌മശാഖിയിൽ വിടരും വസന്തമായ്
+പൂത്തുലഞ്ഞ പുളകം നമ്മൾ
+
+നിറമുള്ള കിനാവിൻ കേവുവള്ളമൂന്നി
+അലമാലകൾ പുൽകും കായൽ മാറിലൂടെ
+പൂപ്പാടങ്ങൾ തേടും രണ്ടു പൂമ്പാറ്റകളായ്
+കാല്പാടുകളൊന്നാക്കിയ തീർത്ഥാടകരായ്
+കുളിരിന്റെ കുമ്പിളിൽ കിനിയും മരന്ദമായ്
+ഊറിവന്ന ശിശിരം നമ്മൾ.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"July",
+title:"Our Little Playlist",
+text:`My Mellow,
+
+Do you remember how we first started talking about music? I think our first conversations were actually about playlists. You shared yours with me, and I remember finding so many of the songs quite different from what I usually listened to.
+
+But soon, songs became a regular part of our conversations. I don't think a day went by without us humming a song or mentioning one during our calls or chats.
+
+You shared quite a few songs with me, and some of them have become really special to me. I still listen to them, and every now and then, they remind me of our conversations and those little moments.
+
+It's funny how a few songs can become familiar because someone introduced them to you.
+
+I hope someday we'll get to sit together, listen to those songs again, play our favourite ones for each other, and make a few more memories along the way.
+
+And Mellow, I hope our life will always have its own beautiful rhythm, just like the songs we love. A rhythm that we create together, with all its little moments, laughter, surprises and love. And I hope we keep dancing to it, together.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"August",
+title:"The Mellow Quiz",
+text:`My Mellow,
+
+Let's see how well you know your girl! No pressure, no wrong answers (well, maybe a few questionable ones). Answer honestly, and let's see how much attention you've been paying!
+
+Ready? Let's play.
+
+1. What is my favourite flower?
+
+2. What's one little thing that instantly makes me smile?
+
+3. What do I usually do when I'm annoyed?
+
+4. What's something I can talk about endlessly?
+
+5. Which song reminds you of me?
+
+6. If I could be anywhere right now, where would I want to be?
+
+7. What's one thing about you that I keep mentioning?
+
+8. What would my ideal date with you look like?
+
+9. What's something I always tell you?
+
+10. What's one thing you think I secretly expect from you?
+
+How did you do, Mellow?
+
+Don't worry, there's no score. I just wanted to see how much of your girl you've been paying attention to.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"September",
+title:"The World Got You",
+text:`My Mellow,
+
+September was never a particularly special month to me. But now, it has a reason to make me smile. It's your birthday month! And that means this entire month comes with one very important excuse — to celebrate you a little extra.
+
+I hope you enjoy being the birthday boy, accept all the attention coming your way, eat something delicious, and don't forget to smile a little more than usual. You deserve to be celebrated, Mellow!
+
+When I'm writing this, you're not here beside me. But here's a little plot twist I secretly hope for — by the time you read this, maybe you won't be far away at all. Maybe I'll get to wish you in person, celebrate with you, tease you a little, and see that birthday smile right in front of me. I don't know what the future has planned for us, but I'm really hoping it has this little surprise waiting.
+
+Until then, consider this your little birthday-month reminder that someone is very excited about your birthday and is sending you more love than this letter can possibly hold.
+
+Happy birthday month, my Mellow! And when the actual day arrives, I hope you have the loveliest time.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"October",
+title:"A Promise",
+text:`Here I am, turning 30. Oh no! Somehow, 30 sounds a little too grown-up for someone who still has so many things to figure out. And look at you, still 29!
+
+But jokes apart, there's something I want to give you this month. A promise.
+
+Now, don't start guessing just yet. I know that curious mind of yours must already be coming up with a few possibilities. But let me tell you what I have in mind.
+
+I promise to keep choosing you, not just on the beautiful days, but through the ordinary ones too. I promise to listen, to understand, to make room for your dreams, and to stand beside you through all the different seasons of life.
+
+I want to be someone you can share your happiest moments with, someone you can turn to on difficult days, and someone with whom you never have to pretend to be anything other than yourself.
+
+I want us to have more songs, more conversations, more journeys, more birthdays and all those little everyday moments that we might not realise are becoming our favourite memories.
+
+I don't know exactly what the years ahead have planned for us. But I know what I want to give you: my time, my affection, my patience, my honesty, and a love that keeps choosing you.
+
+And now, with my 30th year beginning, let me make an official declaration!
+
+With this world as my witness, with the stars above us watching, and with our love as the witness to everything that brought us here, I, Padma, solemnly swear that I will keep loving you, choosing you, annoying you, laughing with you, and standing beside you through all the years that are yet to come.
+
+I swear to make room for you in every version of my future, to celebrate your little victories as if they were my own, and to keep finding new reasons to fall in love with you.
+
+And Mellow, should you ever forget, let this little oath remind you that your girl made this declaration at thirty, and she fully intends to stand by it.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"November",
+title:"The Violet Flowers",
+text:`November holds a little collection of memories that I don't think I'll ever grow tired of revisiting.
+
+The first conversations, a cup of tea shared together, the unfamiliar excitement of getting to know someone new, and those little moments that slowly began finding a place in my thoughts.
+
+Back then, everything was still so new. We didn't know what was waiting ahead of us. We were simply enjoying the conversations, discovering little things about each other, and letting the days unfold in their own way.
+
+And then, there were the violet flowers.
+
+Do you remember those violets? November witnessed them too. I sometimes wish I could press that moment between the pages of a book, just like a little flower, and keep it there forever. Not just the flowers themselves, but the happiness of that moment, the feeling, and the little smile I carried with me afterwards.
+
+It's strange how memories find their way into our hearts. Sometimes they arrive as a conversation, sometimes as a cup of tea, and sometimes as a handful of flowers. Years later, we might forget the little details of an ordinary day, but certain moments remain beautifully untouched.
+
+I think November will always have a special place in my little collection of memories. It gave me a beginning I didn't know I was going to cherish this much.
+
+And whenever I think of those violet flowers, I know exactly which little chapter of my life I'll be returning to.
+
+With love,
+Your Padma.`
+},
+
+{
+month:"December",
+title:"The Month That Made All the Difference",
+text:`My Mellow,
+
+Some months pass by like any other, but some leave a little piece of themselves in your heart. December will always be that month for me.
+
+I often find myself going back to the first of December. Our temple date. I wonder if you remember all the little things about that day the way I do. The moments we shared, the way it felt to be around you, and that beautiful feeling of not wanting the day to end.
+
+I don't think I could have imagined then just how much that day would come to mean to me. Somewhere between those moments, something changed. The conversations began to feel different, the feelings became a little clearer, and being with you started feeling like something I didn't want to imagine my life without.
+
+And then came that beautiful realisation — this is it. This is the person I want to keep knowing, keep loving, and keep choosing.
+
+Sometimes I wish I could go back to that day for just a little while. Not to change anything, but simply to experience it again, knowing what I know now. Maybe I'd hold your hand a little longer, look at you a little more, and quietly remind myself to remember every little detail.
+
+You have no idea how happy I am that our paths crossed, Mellow. Out of all the people we could have met, all the conversations we could have had, and all the turns life could have taken, somehow we found our way to each other.
+
+And if I had to choose again, I'd still want that December, that day, and that beginning with you.
+
+Here's to the day that changed everything, to the love we've found in each other, and to all the little moments still waiting for us.
+
+Cheers to one year of us, my Mellow. And hopefully, to a lifetime of Decembers together.
+
+With love,
+Your Padma.`
+}
+
 ];
 
-// All letters unlock on the first day of their month in 2027,
-// using India Standard Time.
-
-function getIndiaDate() {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "numeric",
-    day: "numeric"
-  }).formatToParts(new Date());
-
-  const result = {};
-
-  parts.forEach(part => {
-    if (part.type !== "literal") {
-      result[part.type] = Number(part.value);
-    }
-  });
-
-  return result;
-}
-
-function isUnlocked(index) {
-  const today = getIndiaDate();
-  const unlockYear = 2027;
-  const unlockMonth = index + 1;
-
-  return today.year > unlockYear ||
-    (today.year === unlockYear && today.month >= unlockMonth);
-}
-
 const grid = document.getElementById("envelopes");
+const modal = document.getElementById("modal");
 
-letters.forEach((letter, index) => {
+letters.forEach((letter,index)=>{
   const card = document.createElement("div");
-  const locked = !isUnlocked(index);
-
-  card.className = "envelope" + (locked ? " locked" : "");
+  card.className = "envelope";
 
   card.innerHTML = `
-    <div class="seal">${locked ? "✧" : "♥"}</div>
-    <h3>${letter[0]}</h3>
-    <p>${locked ? "Sealed for now" : letter[1]}</p>
+    <div class="month-number">LETTER ${String(index+1).padStart(2,"0")}</div>
+    <h3>${letter.month}</h3>
+    <p>${letter.title}</p>
+    <span class="open-hint">Open your letter</span>
   `;
 
-  card.addEventListener("click", () => {
-    if (locked) return;
+  card.addEventListener("click",()=>{
+    document.getElementById("month").textContent = letter.month;
+    document.getElementById("letterTitle").textContent = letter.title;
+    document.getElementById("letterText").textContent = letter.text;
 
-    document.getElementById("month").textContent = letter[0];
-    document.getElementById("letterTitle").textContent = letter[1];
-    document.getElementById("letterText").textContent = letter[2];
-
-    document.getElementById("modal").style.display = "flex";
+    modal.classList.remove("show");
+    void modal.offsetWidth;
+    modal.classList.add("show");
   });
 
   grid.appendChild(card);
 });
 
-function closeLetter() {
-  document.getElementById("modal").style.display = "none";
+function closeLetter(){
+  modal.classList.remove("show");
+  setTimeout(()=>{
+    modal.style.display = "none";
+  },250);
 }
 
-document.getElementById("modal").addEventListener("click", event => {
-  if (event.target.id === "modal") {
+modal.addEventListener("click",(event)=>{
+  if(event.target === modal){
+    closeLetter();
+  }
+});
+
+document.addEventListener("keydown",(event)=>{
+  if(event.key === "Escape"){
     closeLetter();
   }
 });
