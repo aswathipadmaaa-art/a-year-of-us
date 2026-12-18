@@ -4,255 +4,282 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Year of Us</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<title>A Year of Us 💜</title>
 
 <style>
-:root {
-  --paper: #fbf5e9;
-  --ink: #514454;
-  --lavender: #e8ddec;
-  --deep: #79617f;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Parisienne&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f2eadd;
+  color:#51405a;
+  font-family:'Cormorant Garamond',serif;
 }
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--ink);
-  background:
-    radial-gradient(circle at 20% 15%, #e9ddeb 0, transparent 35%),
-    radial-gradient(circle at 85% 80%, #e8d9e4 0, transparent 35%),
-    #f4edf0;
-  font-family: 'Cormorant Garamond', serif;
+.hero{
+  text-align:center;
+  padding:65px 20px 40px;
+  background:radial-gradient(ellipse at top,#eadbea,transparent 70%);
 }
 
-header {
-  text-align: center;
-  padding: 45px 18px 25px;
+.flower{font-size:36px;color:#80638b}
+
+.eyebrow{
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:12px;
+  color:#927a91;
 }
 
-header h1 {
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-  font-weight: 500;
-  margin: 0;
-  color: #69536f;
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,9vw,68px);
+  font-weight:500;
+  margin:15px 0;
+  color:#57415f;
 }
 
-header p {
-  font-size: 1.2rem;
-  letter-spacing: 1px;
-  margin-top: 8px;
-  color: #8b778d;
+.subtitle{
+  font-size:22px;
+  font-style:italic;
+  color:#806b80;
 }
 
-.months {
-  width: min(900px, 92%);
-  margin: 20px auto 65px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+.intro{
+  max-width:460px;
+  margin:25px auto;
+  font-size:19px;
+  line-height:1.7;
 }
 
-.envelope {
-  position: relative;
-  min-height: 155px;
-  border: 1px solid #d9c6dc;
-  border-radius: 7px;
-  background: linear-gradient(145deg, #fffaf4, #eaddec);
-  box-shadow: 0 7px 18px rgba(91, 66, 96, .13);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  transition: transform .3s ease, box-shadow .3s ease;
+.section{
+  max-width:900px;
+  margin:auto;
+  padding:35px 20px 70px;
+  text-align:center;
 }
 
-.envelope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(145deg, #f2e7f1, #e3d2e7);
-  clip-path: polygon(0 0, 100% 0, 50% 58%);
-  border-bottom: 1px solid #d4bfd8;
-  opacity: .95;
+.section h2{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:32px;
 }
 
-.envelope::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(35deg, transparent 49%, #e9d9e9 50%, transparent 51%),
-    linear-gradient(-35deg, transparent 49%, #f4eaf2 50%, transparent 51%);
-  opacity: .9;
-  pointer-events: none;
+.section-note{
+  font-size:18px;
+  font-style:italic;
+  color:#806b80;
+  margin-bottom:35px;
 }
 
-.month-name {
-  position: relative;
-  z-index: 2;
-  margin-top: 45px;
-  font-size: 1.7rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #725779;
-  text-shadow: 0 1px 1px white;
+.envelopes{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:22px;
 }
 
-.envelope:hover {
-  transform: translateY(-6px) rotate(-1deg);
-  box-shadow: 0 13px 25px rgba(91, 66, 96, .2);
-}
-}
-
-.month-name {
-  position: relative;
-  z-index: 2;
-  margin-top: 35px;
-  font-size: clamp(1.3rem, 3vw, 1.8rem);
-  letter-spacing: 1px;
-  color: #69536f;
+.envelope{
+  position:relative;
+  background:#e8d9e7;
+  border:1px solid #c8b2ca;
+  border-radius:5px;
+  padding:28px 10px 22px;
+  min-height:155px;
+  cursor:pointer;
+  box-shadow:0 7px 15px #8b718225;
+  transition:transform .35s,box-shadow .35s;
+  overflow:hidden;
 }
 
-/* Letter view */
-#letterView {
-  display: none;
-  min-height: 100vh;
-  padding: 25px 14px 60px;
-  animation: fadeIn .6s ease;
+.envelope:active{transform:scale(.95)}
+
+.envelope:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 20px #8b718240;
 }
 
-.back-button {
-  display: block;
-  margin: 0 auto 22px;
-  border: 1px solid #cbb8cf;
-  background: #f9f1f5;
-  color: #715b76;
-  border-radius: 30px;
-  padding: 9px 22px;
-  font-family: inherit;
-  font-size: 1.1rem;
-  cursor: pointer;
+.envelope:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  margin:auto;
+  width:0;
+  height:0;
+  border-left:75px solid transparent;
+  border-right:75px solid transparent;
+  border-top:48px solid #d6c1d8;
 }
 
-.back-button:hover {
-  background: #eaddeb;
+.seal{
+  position:relative;
+  z-index:1;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#8b668e;
+  color:#fff3f0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:10px auto 12px;
+  font-size:19px;
+  box-shadow:0 2px 5px #604a6860;
 }
 
-.letter-paper {
-  position: relative;
-  width: min(720px, 100%);
-  margin: 0 auto;
-  padding: clamp(28px, 7vw, 65px);
-  background:
-    linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.55)),
-    repeating-linear-gradient(
-      0deg,
-      #fbf5e9,
-      #fbf5e9 30px,
-      #f3eadb 31px
-    );
-  border: 1px solid #e4d6c4;
-  box-shadow: 0 15px 45px rgba(65, 43, 68, .16);
-  animation: unfold .8s ease both;
-  transform-origin: top center;
+.envelope h3{
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  font-weight:500;
+  margin:7px 0;
+  color:#604a68;
 }
 
-.letter-paper::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(173, 145, 159, .25);
-  pointer-events: none;
+.envelope p{
+  font-size:15px;
+  color:#806b80;
+  margin:0;
 }
 
-.letter-heading {
-  text-align: center;
-  font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 500;
-  color: #806887;
-  margin: 0 0 28px;
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#241b2ddd;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:5;
 }
 
-.letter-content {
-  white-space: pre-line;
-  font-size: clamp(1.12rem, 3vw, 1.35rem);
-  line-height: 1.8;
-  color: #514653;
-  position: relative;
-  z-index: 1;
+.paper{
+  background:#faf5eb;
+  width:100%;
+  max-width:500px;
+  max-height:85vh;
+  overflow:auto;
+  padding:35px 25px;
+  border:1px solid #d9c8d7;
+  box-shadow:0 15px 45px #0005;
+  text-align:center;
+  animation:openLetter .55s ease;
 }
 
-.signature {
-  margin-top: 30px;
-  font-family: 'Great Vibes', cursive;
-  font-size: 2.3rem;
-  color: #806887;
+@keyframes openLetter{
+  from{opacity:0;transform:translateY(25px) scale(.92)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-footer {
-  text-align: center;
-  padding: 15px 10px 35px;
-  color: #927e94;
-  font-size: 1rem;
+.paper h2{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  color:#654c6e;
+  font-size:28px;
 }
 
-@keyframes unfold {
-  from { opacity: 0; transform: perspective(900px) rotateX(-12deg) translateY(20px); }
-  to { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0); }
+.salutation{
+  font-family:'Parisienne',cursive;
+  font-size:31px;
+  color:#80638b;
+  margin:22px 0 15px;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.paper p{
+  font-size:20px;
+  line-height:1.7;
+  white-space:pre-line;
+  text-align:left;
 }
 
-@media (max-width: 600px) {
-  header { padding-top: 35px; }
-  .months { grid-template-columns: repeat(2, 1fr); gap: 15px; }
-  .envelope { min-height: 125px; }
-  .letter-paper { padding: 35px 25px; }
+.signoff{
+  font-size:20px;
+  line-height:1.6;
+  margin-top:25px;
+  text-align:left;
 }
 
-@media (max-width: 350px) {
-  .months { gap: 10px; }
-  .envelope { min-height: 110px; }
+.signoff .padma{
+  display:block;
+  font-family:'Parisienne',cursive;
+  font-size:31px;
+  color:#80638b;
+  margin-top:2px;
+}
+
+.close{
+  border:1px solid #927a91;
+  background:transparent;
+  padding:9px 22px;
+  color:#654c6e;
+  font-family:inherit;
+  font-size:17px;
+  cursor:pointer;
+}
+
+.footer{
+  text-align:center;
+  padding:25px;
+  font-style:italic;
+  font-size:18px;
+  color:#806b80;
+}
+
+@media(max-width:500px){
+  .paper{padding:28px 21px}
+  .paper p{font-size:19px}
 }
 </style>
 </head>
 
 <body>
 
-<header id="homeHeader">
+<header class="hero">
+  <div class="flower">✿</div>
+  <div class="eyebrow">A little something, just for you</div>
   <h1>A Year of Us</h1>
-  <p>12 little letters for my Mellow</p>
+  <div class="subtitle">12 little letters for my Mellow</div>
+  <p class="intro">
+    Some things are too beautiful to fit into a single day.
+    So I saved a little piece of my heart for every month
+    of the year. Twelve letters, twelve moments,
+    and a thousand little feelings.
+  </p>
+  <div class="subtitle">With love, always. ♡</div>
 </header>
 
-<main id="home">
-  <section class="months" id="monthGrid"></section>
+<main class="section">
+  <div class="eyebrow">A year, written for you</div>
+  <h2>Your little collection</h2>
+  <p class="section-note">
+    One envelope at a time. Every month, a new little surprise.
+  </p>
+  <div class="envelopes" id="envelopes"></div>
 </main>
 
-<section id="letterView">
-  <button class="back-button" onclick="goBack()">← Back to our letters</button>
-  <article class="letter-paper">
-    <h2 class="letter-heading" id="letterTitle"></h2>
-    <div class="letter-content" id="letterContent"></div>
-    <div class="signature">Your Padma</div>
-  </article>
-</section>
+<div class="modal" id="modal">
+  <div class="paper">
+    <div class="flower">✿</div>
+    <div class="eyebrow" id="month"></div>
+    <h2 id="letterTitle"></h2>
+    <div id="letterBody"></div>
+    <button class="close" onclick="closeLetter()">Close letter ♡</button>
+  </div>
+</div>
 
-<footer id="homeFooter">Made with love, for you.</footer>
+<footer class="footer">
+  Somewhere between all these months, there is us. ♡
+</footer>
 
 <script>
 const letters = [
+
 {
-month: "January",
-title: "The Beginning I Didn't Expect",
-text: `My Mellow,
+month:"January",
+title:"The Beginning I Didn't Expect",
+text:`My Mellow,
 
 If someone had told me that a person I was about to meet would eventually become someone I'd want to write twelve letters to, I probably wouldn't have believed them.
 
@@ -283,10 +310,11 @@ And I'm so glad it was you.
 With love,
 Your Padma.`
 },
+
 {
-month: "February",
-title: "The Little Things I Adore",
-text: `My Mellow,
+month:"February",
+title:"The Little Things I Adore",
+text:`My Mellow,
 
 I wonder if you know how many little things about you I have quietly fallen in love with.
 
@@ -309,10 +337,11 @@ You make ordinary little things feel special, Mellow. And I hope you never under
 With love,
 Your Padma.`
 },
+
 {
-month: "March",
-title: "Meet Me in Florence",
-text: `My Mellow,
+month:"March",
+title:"Meet Me in Florence",
+text:`My Mellow,
 
 Sometimes I imagine what it would be like to spend an ordinary day with you in Florence.
 
@@ -335,10 +364,11 @@ Until then, save me a little corner of your Florence.
 With love,
 Your Padma.`
 },
+
 {
-month: "April",
-title: "A Letter to the Boy You Once Were",
-text: `My Mellow,
+month:"April",
+title:"A Letter to the Boy You Once Were",
+text:`My Mellow,
 
 I wish I could meet the little boy you once were.
 
@@ -361,10 +391,11 @@ I hope you always find reasons to be proud of him.
 With love,
 Your Padma.`
 },
+
 {
-month: "May",
-title: "The Name That Already Meant Something",
-text: `My Mellow,
+month:"May",
+title:"The Name That Already Meant Something",
+text:`My Mellow,
 
 You know, one of the first things I noticed about you in Arike was your name.
 
@@ -389,10 +420,11 @@ Some coincidences are lovely that way, aren't they?
 With love,
 Your Padma.`
 },
+
 {
-month: "June",
-title: "A Little Song for You",
-text: `Some feelings are difficult to put into words. And sometimes, a song says everything I would struggle to explain.
+month:"June",
+title:"A Little Song for You",
+text:`Some feelings are difficult to put into words. And sometimes, a song says everything I would struggle to explain.
 
 I heard these lines and thought of us. So, this month, instead of writing you another letter, I'm leaving you with a song.
 
@@ -415,10 +447,11 @@ Maybe someday, we'll listen to it together. Until then, this one's for you, my M
 With love,
 Your Padma.`
 },
+
 {
-month: "July",
-title: "Our Little Playlist",
-text: `My Mellow,
+month:"July",
+title:"Our Little Playlist",
+text:`My Mellow,
 
 Do you remember how we first started talking about music? I think our first conversations were actually about playlists. You shared yours with me, and I remember finding so many of the songs quite different from what I usually listened to.
 
@@ -435,10 +468,11 @@ And Mellow, I hope our life will always have its own beautiful rhythm, just like
 With love,
 Your Padma.`
 },
+
 {
-month: "August",
-title: "The Mellow Quiz",
-text: `My Mellow,
+month:"August",
+title:"The Mellow Quiz",
+text:`My Mellow,
 
 Let's see how well you know your girl! No pressure, no wrong answers (well, maybe a few questionable ones). Answer honestly, and let's see how much attention you've been paying!
 
@@ -462,10 +496,11 @@ Don't worry, there's no score. I just wanted to see how much of your girl you've
 With love,
 Your Padma.`
 },
+
 {
-month: "September",
-title: "The World Got You",
-text: `My Mellow,
+month:"September",
+title:"The World Got You",
+text:`My Mellow,
 
 September was never a particularly special month to me. But now, it has a reason to make me smile. It's your birthday month! And that means this entire month comes with one very important excuse — to celebrate you a little extra.
 
@@ -480,10 +515,11 @@ Happy birthday month, my Mellow! And when the actual day arrives, I hope you hav
 With love,
 Your Padma.`
 },
+
 {
-month: "October",
-title: "A Promise",
-text: `Here I am, turning 30. Oh no! Somehow, 30 sounds a little too grown-up for someone who still has so many things to figure out. And look at you, still 29!
+month:"October",
+title:"A Promise",
+text:`Here I am, turning 30. Oh no! Somehow, 30 sounds a little too grown-up for someone who still has so many things to figure out. And look at you, still 29!
 
 But jokes apart, there's something I want to give you this month. A promise.
 
@@ -508,10 +544,11 @@ And Mellow, should you ever forget, let this little oath remind you that your gi
 With love,
 Your Padma.`
 },
+
 {
-month: "November",
-title: "The Violet Flowers",
-text: `November holds a little collection of memories that I don't think I'll ever grow tired of revisiting.
+month:"November",
+title:"The Violet Flowers",
+text:`November holds a little collection of memories that I don't think I'll ever grow tired of revisiting.
 
 The first conversations, a cup of tea shared together, the unfamiliar excitement of getting to know someone new, and those little moments that slowly began finding a place in my thoughts.
 
@@ -530,10 +567,11 @@ And whenever I think of those violet flowers, I know exactly which little chapte
 With love,
 Your Padma.`
 },
+
 {
-month: "December",
-title: "The Month That Made All the Difference",
-text: `My Mellow,
+month:"December",
+title:"The Month That Made All the Difference",
+text:`My Mellow,
 
 Some months pass by like any other, but some leave a little piece of themselves in your heart. December will always be that month for me.
 
@@ -556,49 +594,84 @@ Cheers to one year of us, my Mellow. And hopefully, to a lifetime of Decembers t
 With love,
 Your Padma.`
 }
+
 ];
 
-const grid = document.getElementById("monthGrid");
+const grid = document.getElementById("envelopes");
 
-letters.forEach((letter, index) => {
-  const envelope = document.createElement("button");
-  envelope.className = "envelope";
-  envelope.type = "button";
-  envelope.setAttribute("aria-label", "Open " + letter.month + " letter");
+letters.forEach((letter,index)=>{
+  const card = document.createElement("div");
+  card.className = "envelope";
 
-  const name = document.createElement("span");
-  name.className = "month-name";
-  name.textContent = letter.month;
+  card.innerHTML = `
+    <div class="seal">♥</div>
+    <h3>${letter.month}</h3>
+    <p>${letter.title}</p>
+  `;
 
-  envelope.appendChild(name);
-  envelope.addEventListener("click", () => openLetter(index));
-  grid.appendChild(envelope);
+  card.addEventListener("click",()=>openLetter(index));
+  grid.appendChild(card);
 });
 
-function openLetter(index) {
+function openLetter(index){
   const letter = letters[index];
 
-  document.getElementById("homeHeader").style.display = "none";
-  document.getElementById("home").style.display = "none";
-  document.getElementById("homeFooter").style.display = "none";
-
+  document.getElementById("month").textContent = letter.month;
   document.getElementById("letterTitle").textContent = letter.title;
-  document.getElementById("letterContent").textContent = letter.text;
 
-  const view = document.getElementById("letterView");
-  view.style.display = "block";
+  const body = document.getElementById("letterBody");
+  body.innerHTML = "";
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const lines = letter.text.split("\n");
+  const firstLine = lines[0].trim();
+
+  let last = lines.length - 1;
+  while(last >= 0 && lines[last].trim() === "") last--;
+
+  const signature = lines[last].trim();
+  const hasSignature = signature === "Your Padma.";
+  const bodyEnd = hasSignature ? last - 1 : lines.length;
+
+  if(firstLine === "My Mellow,"){
+    const greeting = document.createElement("div");
+    greeting.className = "salutation";
+    greeting.textContent = "My Mellow,";
+    body.appendChild(greeting);
+  }
+
+  const start = firstLine === "My Mellow," ? 1 : 0;
+  const mainText = lines.slice(start,bodyEnd).join("\n").trim();
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = mainText;
+  body.appendChild(paragraph);
+
+  if(hasSignature){
+    const signoff = document.createElement("div");
+    signoff.className = "signoff";
+
+    const love = document.createElement("span");
+    love.textContent = "With love,";
+
+    const padma = document.createElement("span");
+    padma.className = "padma";
+    padma.textContent = "Your Padma.";
+
+    signoff.appendChild(love);
+    signoff.appendChild(padma);
+    body.appendChild(signoff);
+  }
+
+  document.getElementById("modal").style.display = "flex";
 }
 
-function goBack() {
-  document.getElementById("letterView").style.display = "none";
-  document.getElementById("homeHeader").style.display = "block";
-  document.getElementById("home").style.display = "block";
-  document.getElementById("homeFooter").style.display = "block";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function closeLetter(){
+  document.getElementById("modal").style.display = "none";
 }
+
+document.getElementById("modal").addEventListener("click",e=>{
+  if(e.target.id === "modal") closeLetter();
+});
 </script>
 
 </body>
