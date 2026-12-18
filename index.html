@@ -18,6 +18,137 @@ body{
   font-family:'Cormorant Garamond',serif;
 }
 
+/* OPENING EXPERIENCE */
+
+.opening{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  background:radial-gradient(ellipse at top,#eadbea,#f2eadd 70%);
+  text-align:center;
+}
+
+.opening-content{
+  max-width:380px;
+  width:100%;
+}
+
+.opening-flower{
+  font-size:36px;
+  color:#80638b;
+  margin-bottom:25px;
+}
+
+.envelope-front{
+  position:relative;
+  background:#e8d9e7;
+  border:1px solid #c8b2ca;
+  border-radius:5px;
+  padding:55px 20px 35px;
+  box-shadow:0 12px 30px #8b718240;
+  margin:25px auto;
+  max-width:320px;
+  overflow:hidden;
+}
+
+.envelope-front:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  margin:auto;
+  width:0;
+  height:0;
+  border-left:159px solid transparent;
+  border-right:159px solid transparent;
+  border-top:100px solid #d6c1d8;
+  opacity:.8;
+}
+
+.front-seal{
+  position:relative;
+  z-index:1;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:#8b668e;
+  color:#fff3f0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 20px;
+  font-size:22px;
+}
+
+.envelope-front h2{
+  position:relative;
+  z-index:1;
+  font-family:'Parisienne',cursive;
+  font-size:34px;
+  font-weight:400;
+  color:#654c6e;
+  margin:10px 0;
+}
+
+.envelope-front p{
+  position:relative;
+  z-index:1;
+  font-size:18px;
+  color:#806b80;
+}
+
+.opening-note{
+  font-size:19px;
+  line-height:1.6;
+  color:#806b80;
+  margin:25px auto;
+}
+
+.open-button{
+  background:#80638b;
+  color:#fffaf5;
+  border:0;
+  border-radius:3px;
+  padding:13px 28px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  cursor:pointer;
+  box-shadow:0 5px 14px #80638b40;
+}
+
+.music-control{
+  display:none;
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:10;
+  background:#80638b;
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 17px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* ORIGINAL WEBSITE */
+
+.hero,.section,.footer{
+  display:none;
+}
+
+body.revealed .hero,
+body.revealed .section,
+body.revealed .footer{
+  display:block;
+}
+
 .hero{
   text-align:center;
   padding:65px 20px 40px;
@@ -235,6 +366,41 @@ h1{
 </head>
 
 <body>
+
+<!-- OPENING SCREEN -->
+
+<div class="opening" id="opening">
+  <div class="opening-content">
+    <div class="opening-flower">✿</div>
+    <div class="eyebrow">A little something, just for you</div>
+
+    <div class="envelope-front">
+      <div class="front-seal">♥</div>
+      <h2>For my Mellow</h2>
+      <p>A little collection of love, just for you.</p>
+    </div>
+
+    <p class="opening-note">
+      Some letters are meant to be opened slowly.
+      This one is yours.
+    </p>
+
+    <button class="open-button" onclick="openCollection()">
+      Open your letter ♡
+    </button>
+  </div>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="mellow-bgm.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicControl"
+  onclick="toggleMusic()">♫ Pause music</button>
+
+<!-- ORIGINAL FIRST PAGE -->
 
 <header class="hero">
   <div class="flower">✿</div>
@@ -597,6 +763,8 @@ Your Padma.`
 
 ];
 
+/* CREATE LETTER ENVELOPES */
+
 const grid = document.getElementById("envelopes");
 
 letters.forEach((letter,index)=>{
@@ -612,6 +780,8 @@ letters.forEach((letter,index)=>{
   card.addEventListener("click",()=>openLetter(index));
   grid.appendChild(card);
 });
+
+/* OPEN LETTER */
 
 function openLetter(index){
   const letter = letters[index];
@@ -672,6 +842,50 @@ function closeLetter(){
 document.getElementById("modal").addEventListener("click",e=>{
   if(e.target.id === "modal") closeLetter();
 });
+
+/* OPEN THE COLLECTION + START MUSIC */
+
+let musicPlaying = false;
+
+function openCollection(){
+  document.getElementById("opening").style.display = "none";
+  document.body.classList.add("revealed");
+
+  const music = document.getElementById("backgroundMusic");
+  const control = document.getElementById("musicControl");
+
+  control.style.display = "block";
+  music.volume = 0.35;
+
+  music.play().then(()=>{
+    musicPlaying = true;
+    control.textContent = "♫ Pause music";
+  }).catch(()=>{
+    musicPlaying = false;
+    control.textContent = "♫ Play music";
+  });
+}
+
+/* MUSIC PLAY / PAUSE */
+
+function toggleMusic(){
+  const music = document.getElementById("backgroundMusic");
+  const control = document.getElementById("musicControl");
+
+  if(musicPlaying){
+    music.pause();
+    musicPlaying = false;
+    control.textContent = "♫ Play music";
+  }else{
+    music.play().then(()=>{
+      musicPlaying = true;
+      control.textContent = "♫ Pause music";
+    }).catch(()=>{
+      control.textContent = "♫ Play music";
+    });
+  }
+}
+
 </script>
 
 </body>
